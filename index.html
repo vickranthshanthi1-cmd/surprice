@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Surprise UI</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+    }
+
+    /* Center Text */
+    #text {
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 34px;
+        font-weight: 600;
+        color: black; /* changed */
+        text-align: center;
+        user-select: none;
+    }
+
+    /* OK Button */
+    #okBtn {
+        position: absolute;
+        padding: 10px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 30px;
+        background: #ff66a3;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(255, 105, 180, 0.4);
+        transition: 0.2s;
+    }
+
+    #okBtn:hover {
+        transform: scale(1.1);
+    }
+</style>
+</head>
+
+<body>
+
+<div id="text">I have a one surprise 😊</div>
+<button id="okBtn">OK</button>
+
+<script>
+let btn = document.getElementById("okBtn");
+
+// Initial button position (center கீழ side)
+window.onload = () => {
+    btn.style.left = "50%";
+    btn.style.top = "60%";
+    btn.style.transform = "translate(-50%, -50%)";
+};
+
+// Escape logic
+btn.addEventListener("mouseover", () => {
+    let x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    let y = Math.random() * (window.innerHeight - btn.offsetHeight);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+});
+
+// Click → next page
+btn.addEventListener("click", () => {
+    window.location.href = "next.html";
+});
+</script>
+
+</body>
+</html>
